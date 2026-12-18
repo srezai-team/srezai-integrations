@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-srezai"
+version = "0.1.0"
+description = "LangChain tools for srezAI web access: search, page reading, extraction, answer search"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "срезAI", email = "support@srezai.ru" }]
+keywords = ["langchain", "llm", "agents", "web-search", "rag", "mcp"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = ["langchain-core>=0.3", "srezai>=0.1"]
+
+[project.urls]
+Homepage = "https://srezai.ru"
+Documentation = "https://srezai.ru/docs"
+Repository = "https://github.com/srezai-team/srezai-integrations"
+
+[tool.setuptools.packages.find]
+where = ["src"]
