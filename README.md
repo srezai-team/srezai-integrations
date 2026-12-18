@@ -122,7 +122,7 @@ Tests use a stub client and do not call the network or spend credits.
 - Product and docs: <https://srezai.ru>
 - API documentation: <https://srezai.ru/docs>
 - PyPI: [`langchain-srezai`](https://pypi.org/project/langchain-srezai/) and [`llamaindex-srezai`](https://pypi.org/project/llamaindex-srezai/)
-- LangChain integration listing: [issue](https://github.com/langchain-ai/docs/issues?q=is%3Aissue+integration+srezai)
+- LangChain integration listing: [issue #9032](https://github.com/langchain-ai/docs/issues/9032)
 
 ## License
 
