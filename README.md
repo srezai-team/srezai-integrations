@@ -3,18 +3,20 @@
 [![langchain-srezai on PyPI](https://img.shields.io/pypi/v/langchain-srezai.svg)](https://pypi.org/project/langchain-srezai/)
 [![llamaindex-srezai on PyPI](https://img.shields.io/pypi/v/llamaindex-srezai.svg)](https://pypi.org/project/llamaindex-srezai/)
 [![pydantic-ai-srezai on PyPI](https://img.shields.io/pypi/v/pydantic-ai-srezai.svg)](https://pypi.org/project/pydantic-ai-srezai/)
+[![haystack-srezai on PyPI](https://img.shields.io/pypi/v/haystack-srezai.svg)](https://pypi.org/project/haystack-srezai/)
 
 Python tools that connect [srezAI](https://srezai.ru) web access to LangChain,
-LangGraph, LlamaIndex and Pydantic AI agents: web search, page reading,
+LangGraph, LlamaIndex, Pydantic AI and Haystack agents: web search, page reading,
 schema-based extraction, cited answers and video transcripts.
 
-This repository is the source for three PyPI packages:
+This repository is the source for four PyPI packages:
 
 | Package | Framework | Install |
 |---|---|---|
 | `langchain-srezai` | LangChain / LangGraph | `pip install langchain-srezai` |
 | `llamaindex-srezai` | LlamaIndex | `pip install llamaindex-srezai` |
 | `pydantic-ai-srezai` | Pydantic AI | `pip install pydantic-ai-srezai` |
+| `haystack-srezai` | Haystack | `pip install haystack-srezai` |
 
 ## What you get
 
@@ -129,6 +131,29 @@ The toolset returns structured dictionaries. See
 [`packages/pydantic-ai-srezai/README.md`](packages/pydantic-ai-srezai/README.md)
 for the full Pydantic AI guide.
 
+## Haystack
+
+```bash
+pip install haystack-srezai
+```
+
+```python
+from haystack.components.agents import Agent
+from haystack.components.generators.chat import OpenAIChatGenerator
+from haystack.dataclasses import ChatMessage
+from haystack_srezai import get_srezai_tools
+
+agent = Agent(
+    chat_generator=OpenAIChatGenerator(),
+    tools=get_srezai_tools(),
+)
+result = agent.run(messages=[ChatMessage.from_user("Find the latest MCP specification changes")])
+print(result["last_message"].text)
+```
+
+See [`packages/haystack-srezai/README.md`](packages/haystack-srezai/README.md)
+for the full Haystack guide.
+
 ## Development
 
 ```bash
@@ -149,13 +174,19 @@ pip install -e ".[test]"
 pytest -q
 ```
 
+```bash
+cd packages/haystack-srezai
+pip install -e ".[test]"
+pytest -q
+```
+
 Tests use a stub client and do not call the network or spend credits.
 
 ## Links
 
 - Product and docs: <https://srezai.ru>
 - API documentation: <https://srezai.ru/docs>
-- PyPI: [`langchain-srezai`](https://pypi.org/project/langchain-srezai/), [`llamaindex-srezai`](https://pypi.org/project/llamaindex-srezai/) and [`pydantic-ai-srezai`](https://pypi.org/project/pydantic-ai-srezai/)
+- PyPI: [`langchain-srezai`](https://pypi.org/project/langchain-srezai/), [`llamaindex-srezai`](https://pypi.org/project/llamaindex-srezai/), [`pydantic-ai-srezai`](https://pypi.org/project/pydantic-ai-srezai/) and [`haystack-srezai`](https://pypi.org/project/haystack-srezai/)
 - LangChain integration listing: [issue #9032](https://github.com/langchain-ai/docs/issues/9032)
 
 ## License
