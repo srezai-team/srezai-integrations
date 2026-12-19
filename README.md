@@ -2,17 +2,19 @@
 
 [![langchain-srezai on PyPI](https://img.shields.io/pypi/v/langchain-srezai.svg)](https://pypi.org/project/langchain-srezai/)
 [![llamaindex-srezai on PyPI](https://img.shields.io/pypi/v/llamaindex-srezai.svg)](https://pypi.org/project/llamaindex-srezai/)
+[![pydantic-ai-srezai on PyPI](https://img.shields.io/pypi/v/pydantic-ai-srezai.svg)](https://pypi.org/project/pydantic-ai-srezai/)
 
 Python tools that connect [srezAI](https://srezai.ru) web access to LangChain,
-LangGraph and LlamaIndex agents: web search, page reading, schema-based
-extraction, cited answers and video transcripts.
+LangGraph, LlamaIndex and Pydantic AI agents: web search, page reading,
+schema-based extraction, cited answers and video transcripts.
 
-This repository is the source for two PyPI packages:
+This repository is the source for three PyPI packages:
 
 | Package | Framework | Install |
 |---|---|---|
 | `langchain-srezai` | LangChain / LangGraph | `pip install langchain-srezai` |
 | `llamaindex-srezai` | LlamaIndex | `pip install llamaindex-srezai` |
+| `pydantic-ai-srezai` | Pydantic AI | `pip install pydantic-ai-srezai` |
 
 ## What you get
 
@@ -101,6 +103,32 @@ result = search.call(query="MCP server for web search", num=5)
 See [`packages/llamaindex-srezai/README.md`](packages/llamaindex-srezai/README.md)
 for the full LlamaIndex guide.
 
+## Pydantic AI
+
+```bash
+pip install pydantic-ai-srezai
+```
+
+```python
+from pydantic_ai import Agent
+from pydantic_ai_srezai import get_srezai_toolset
+
+agent = Agent("openai:gpt-5", toolsets=[get_srezai_toolset()])
+result = agent.run_sync("Find the latest MCP specification changes")
+```
+
+Limit the tool set:
+
+```python
+from pydantic_ai_srezai import get_srezai_toolset
+
+tools = get_srezai_toolset(only=["srezai_search", "srezai_read_url"])
+```
+
+The toolset returns structured dictionaries. See
+[`packages/pydantic-ai-srezai/README.md`](packages/pydantic-ai-srezai/README.md)
+for the full Pydantic AI guide.
+
 ## Development
 
 ```bash
@@ -115,13 +143,19 @@ pip install -e . pytest
 pytest -q
 ```
 
+```bash
+cd packages/pydantic-ai-srezai
+pip install -e ".[test]"
+pytest -q
+```
+
 Tests use a stub client and do not call the network or spend credits.
 
 ## Links
 
 - Product and docs: <https://srezai.ru>
 - API documentation: <https://srezai.ru/docs>
-- PyPI: [`langchain-srezai`](https://pypi.org/project/langchain-srezai/) and [`llamaindex-srezai`](https://pypi.org/project/llamaindex-srezai/)
+- PyPI: [`langchain-srezai`](https://pypi.org/project/langchain-srezai/), [`llamaindex-srezai`](https://pypi.org/project/llamaindex-srezai/) and [`pydantic-ai-srezai`](https://pypi.org/project/pydantic-ai-srezai/)
 - LangChain integration listing: [issue #9032](https://github.com/langchain-ai/docs/issues/9032)
 
 ## License
